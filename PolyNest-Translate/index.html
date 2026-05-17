@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolyNest Translate - Premium Translation AI</title>
+  <!-- SEO & Description -->
+  <meta name="description" content="Translate text seamlessly in real-time across multiple languages with premium TTS, copy-to-clipboard, and an elegant glassmorphism interface.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated Background Mesh Elements -->
+  <div class="mesh-gradient"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <main class="app-container">
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="logo-container">
+        <svg class="app-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 8 6 6 6-6"/>
+          <path d="m4 14 6 6 8-8"/>
+        </svg>
+        <h1 class="logo-text">PolyNest <span>Translate</span></h1>
+      </div>
+      <p class="subtitle">Experience fluid, instant language translation with premium speech output</p>
+    </header>
+
+    <!-- Main Card -->
+    <section class="translator-card">
+      <div class="panels-container">
+        
+        <!-- Source Panel -->
+        <div class="panel source-panel">
+          <div class="panel-header">
+            <label for="source-lang" class="sr-only">Source Language</label>
+            <select id="source-lang" class="lang-select">
+              <option value="en" selected>English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+              <option value="hi">Hindi</option>
+              <option value="zh-CN">Chinese (Simplified)</option>
+              <option value="ja">Japanese</option>
+              <option value="ru">Russian</option>
+              <option value="ar">Arabic</option>
+            </select>
+            <button id="clear-btn" class="icon-btn tooltip" data-tooltip="Clear Text">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <div class="textarea-wrapper">
+            <textarea id="source-text" placeholder="Type or paste your text here..." maxlength="5000" autofocus></textarea>
+            <div class="char-counter"><span id="char-count">0</span> / 5000</div>
+          </div>
+        </div>
+
+        <!-- Swap Divider / Button -->
+        <div class="swap-divider">
+          <button id="swap-btn" class="swap-btn tooltip" data-tooltip="Swap Languages" aria-label="Swap source and target languages">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="swap-icon">
+              <path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Target Panel -->
+        <div class="panel target-panel">
+          <div class="panel-header">
+            <label for="target-lang" class="sr-only">Target Language</label>
+            <select id="target-lang" class="lang-select">
+              <option value="en">English</option>
+              <option value="es" selected>Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+              <option value="hi">Hindi</option>
+              <option value="zh-CN">Chinese (Simplified)</option>
+              <option value="ja">Japanese</option>
+              <option value="ru">Russian</option>
+              <option value="ar">Arabic</option>
+            </select>
+            <div class="action-buttons-group">
+              <button id="tts-btn" class="icon-btn tooltip" data-tooltip="Listen" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </button>
+              <button id="copy-btn" class="icon-btn tooltip" data-tooltip="Copy Translation" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="textarea-wrapper">
+            <div id="loader" class="loader-container hidden">
+              <div class="spinner"></div>
+              <p>Translating...</p>
+            </div>
+            <textarea id="target-text" placeholder="Translation will appear here..." readonly></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Button Area -->
+      <div class="card-footer">
+        <button id="translate-btn" class="primary-btn">
+          <span>Translate to Spanish</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="translate-icon">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Powered by the MyMemory Translation API & Web Speech Technology. Created by PolyNest.</p>
+  </footer>
+
+  <!-- JS Script -->
+  <script src="app.js"></script>
+</body>
+</html>
